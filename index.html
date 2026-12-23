@@ -109,6 +109,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .h2{ margin-top:10px; font-size:clamp(1.5rem,3.4vw,2.1rem); font-weight:700; line-height:1.4; letter-spacing:-.02em; color:var(--ink); }
 .h2 .en{ display:block; margin-bottom:6px; font-family:var(--display); font-size:clamp(2.1rem,5.2vw,3.4rem); font-weight:400; line-height:1.1; letter-spacing:.03em; color:var(--toffee); }
 .lead{ font-size:clamp(1.05rem,2.2vw,1.2rem); font-weight:600; line-height:1.7; color:var(--ink); }
+.lead.big{ font-size:clamp(1.15rem,2.6vw,1.45rem); line-height:1.6; }
 .head{ display:grid; gap:14px; margin-bottom:clamp(32px,5vw,52px); }
 .head > p:not([class]){ max-width:40em; }
 .rule{ display:block; width:56px; height:1px; background:var(--champ); }
@@ -139,10 +140,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .dots button[aria-current="true"]::before{ background:var(--toffee); }
 
 /* 01 웨딩케어 */
-.care .h2{ max-width:24em; }
 .qs{ display:grid; gap:14px; }
-.qs blockquote{ position:relative; padding:26px 24px 24px 56px; background:var(--ivory); border:1px solid var(--line); border-radius:var(--r); font-size:1.02rem; font-weight:600; line-height:1.7; color:var(--ink); }
-.qs blockquote::before{ content:"“"; position:absolute; left:20px; top:8px; font-family:var(--display); font-weight:400; font-size:3rem; line-height:1; color:var(--champ); }
+.qs blockquote{ display:grid; grid-template-columns:26px minmax(0,1fr); column-gap:10px; align-content:center; text-wrap:balance; padding:26px 24px 26px 20px; background:var(--ivory); border:1px solid var(--line); border-radius:var(--r); font-size:1.02rem; font-weight:600; line-height:1.7; color:var(--ink); }
+.qs blockquote::before{ content:"“"; height:26px; margin-top:-4px; font-family:var(--display); font-weight:400; font-size:3rem; line-height:1; color:var(--champ); }
 .qnote{ margin-top:16px; color:var(--soft); }
 .svc{ margin-top:clamp(40px,6vw,64px); display:grid; gap:14px; }
 .svc article{ padding:26px 24px 28px; border-top:1px solid var(--champ); background:linear-gradient(180deg, rgba(243,234,223,.55), rgba(243,234,223,0) 70%); }
@@ -349,8 +349,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
     <div class="wrap">
       <div class="head reveal">
         <p class="no">01 · WEDDING CARE</p>
-        <h2 class="h2" id="care-h"><span class="en">Wedding care</span>웨딩의 설렘부터 <span class="nw">일상의 자신감까지,</span><br />어느 각도에서도 빛나는 작은 얼굴과 <span class="nw">드레스라인.</span></h2>
-        <p class="lead">인생에 한 번뿐인 결혼식, 후회 없는 그날을 위한 <span class="nw">1:1 맞춤 설계.</span></p>
+        <h2 class="h2" id="care-h"><span class="en">Wedding care</span>웨딩케어</h2>
+        <p class="lead big">웨딩의 설렘부터 <span class="nw">일상의 자신감까지,</span><br />어느 각도에서도 빛나는 작은 얼굴과 <span class="nw">드레스라인.</span></p>
+        <p>인생에 한 번뿐인 결혼식, 후회 없는 그날을 위한 <span class="nw">1:1 맞춤 설계.</span></p>
       </div>
       <div class="qs reveal">
         <blockquote>솟아오른 승모근이랑 두툼한 팔뚝 때문에 드레스 피팅할 때 덩치 있어 보이면 어쩌죠?</blockquote>
@@ -410,7 +411,8 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
     <div class="wrap">
       <div class="head reveal">
         <p class="no">03 · BEFORE &amp; AFTER</p>
-        <h2 class="h2" id="ch-h"><span class="en">Before &amp; After</span>결과로 증명하는 <span class="nw">본연의 변화</span></h2>
+        <h2 class="h2" id="ch-h"><span class="en">Before &amp; After</span>전후변화</h2>
+        <p class="lead big">결과로 증명하는 <span class="nw">본연의 변화</span></p>
       </div>
       <div class="ba reveal" role="region" aria-label="전후 비교 사진">
         <div class="ba-track" id="batrack" tabindex="0">
