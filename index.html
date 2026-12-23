@@ -42,7 +42,7 @@
 @font-face{ font-family:"BN Display"; font-style:normal; font-weight:400; font-display:swap; src:url("bn-bellefair-v01.woff2") format("woff2"); }
 @font-face{ font-family:"BN Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("bn-pretendard-v03.woff2") format("woff2"); }
 
-/* 본연에스테틱 · "Ivory Bridal" (v0.2) — 사장님 수정안 반영 · 웜 아이보리 · 샴페인 선 · 토피 글자 · 사장님 로고 모노그램 · Bellefair + Pretendard · 모서리 2px */
+/* 본연에스테틱 · "Ivory Bridal" (v0.3) — 사장님 수정안 반영 · 웜 아이보리 · 샴페인 선 · 토피 글자 · 사장님 로고 모노그램 · Bellefair + Pretendard · 모서리 2px */
 :root{
   --ivory:#FBF7F1;
   --white:#FFFFFF;
@@ -146,6 +146,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .qnote{ margin-top:16px; color:var(--soft); }
 .svc{ margin-top:clamp(40px,6vw,64px); display:grid; gap:14px; }
 .svc article{ padding:26px 24px 28px; border-top:1px solid var(--champ); background:linear-gradient(180deg, rgba(243,234,223,.55), rgba(243,234,223,0) 70%); }
+.svc article img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); margin-bottom:20px; }
 .svc h3{ font-size:1.2rem; font-weight:700; color:var(--ink); }
 .svc p{ margin-top:12px; }
 .promise{ margin-top:clamp(40px,6vw,64px); max-width:44em; padding-left:20px; border-left:1px solid var(--champ); }
@@ -153,7 +154,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .promise p + p{ margin-top:8px; }
 
 /* 02 관리시기 */
-.when .head{ max-width:44em; }
+.when .head{ max-width:44em; margin-bottom:0; }
+.wtop{ display:grid; gap:28px; margin-bottom:clamp(36px,5vw,56px); }
+.wtop img{ width:100%; aspect-ratio:4/3; object-fit:cover; object-position:50% 14%; border-radius:var(--r); }
 .steps-t{ margin-bottom:16px; font-size:1rem; font-weight:700; color:var(--toffee); }
 .steps{ display:grid; gap:14px; }
 .steps li{ position:relative; display:flex; flex-direction:column; padding:26px 24px 24px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
@@ -176,8 +179,10 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .ba-track{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
 .ba-track::-webkit-scrollbar{ display:none; }
 .ba-slide{ flex:0 0 100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; scroll-snap-align:start; }
-.ph{ position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:3/4; background:var(--cream); border:1px dashed var(--line); border-radius:var(--r); font-size:.85rem; color:var(--soft); }
-.ph b{ position:absolute; left:12px; top:10px; font-family:var(--display); font-weight:400; font-size:1rem; letter-spacing:.16em; color:var(--toffee); }
+.ph{ position:relative; }
+.ph img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r); }
+.ph b{ position:absolute; left:10px; top:10px; padding:.3em .7em .25em; background:var(--ivory); font-family:var(--display); font-weight:400; font-size:.95rem; line-height:1.2; letter-spacing:.14em; color:var(--toffee); }
+.ba-slide .cap{ grid-column:1 / -1; margin-top:6px; font-weight:600; color:var(--ink); }
 .ba-ctl{ display:flex; align-items:center; justify-content:flex-end; gap:6px; margin-top:12px; }
 .ba-ctl output{ margin-right:auto; font-size:.9rem; font-variant-numeric:tabular-nums; color:var(--soft); }
 .ba-ctl button{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border:1px solid var(--line); border-radius:var(--r); background:var(--white); color:var(--toffee); cursor:pointer; }
@@ -255,6 +260,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
   .hero .wrap{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:56px; align-items:center; }
   .hmedia{ margin:0 8px 0 auto; }
   .hero h1{ font-size:min(4.6rem,7vw); }
+  .wtop{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:56px; align-items:center; }
   .qs, .svc, .steps{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .pgrid{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px; align-items:start; }
   .visit .grid{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:48px; align-items:center; }
@@ -329,11 +335,12 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
       <div class="hmedia">
         <figure class="veil">
           <div class="slides" id="hslides">
-            <img class="on" src="bn-hero.webp" alt="흰 부케를 든 웨딩드레스 차림의 신부" width="880" height="1100" fetchpriority="high" decoding="async" />
-            <img src="bn-d100.webp" alt="베일과 드레스 자락이 보이는 신부의 옆모습" width="880" height="1100" decoding="async" />
+            <img class="on" fetchpriority="high" src="bn-hero1.webp" alt="흰 부케를 든 새틴 웨딩드레스 차림의 신부" width="880" height="1100" decoding="async" />
+            <img src="bn-hero2.webp" alt="분홍 튤립 부케를 든 오프숄더 드레스 차림의 신부" width="880" height="1100" decoding="async" />
+            <img src="bn-hero3.webp" alt="베일과 새틴 드레스 자락을 늘어뜨리고 앉은 신부" width="880" height="1100" decoding="async" />
           </div>
         </figure>
-        <div class="dots" role="group" aria-label="대표 사진 고르기"><button type="button" aria-label="사진 1" aria-current="true"></button><button type="button" aria-label="사진 2" aria-current="false"></button></div>
+        <div class="dots" role="group" aria-label="대표 사진 고르기"><button type="button" aria-label="사진 1" aria-current="true"></button><button type="button" aria-label="사진 2" aria-current="false"></button><button type="button" aria-label="사진 3" aria-current="false"></button></div>
       </div>
     </div>
   </section>
@@ -352,9 +359,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
       </div>
       <p class="qnote reveal">실제 예비 신부님들이 상담시 가장 많이 하시는 고민입니다.</p>
       <div class="svc">
-        <article class="reveal"><h3><span class="en-l" lang="en">DRESS · LINE</span>라인정리</h3><p>전문 슬리밍 기기관리와 정교한 수기 테크닉을 결합해, 말린 어깨와 솟아오른 승모근, 두툼한 팔뚝과 등살을 매끄럽게 정돈하여 드레스와 일상복 어디에나 어울리는 상체 라인을 완성합니다.</p></article>
-        <article class="reveal"><h3><span class="en-l" lang="en">DETOX</span>순환 디톡스</h3><p>엄선된 프리미엄 순환 아로마 오일의 따뜻한 온열 테라피로, 막힌 순환을 열어 무거운 부기와 노폐물을 배출하고 한층 가벼운 컨디션과 매끄러운 라인을 완성합니다.</p></article>
-        <article class="reveal"><h3><span class="en-l" lang="en">FACE LINE</span>작은얼굴 윤곽</h3><p>근육학을 기반으로 정교한 수기 테크닉을 통해 부해 보이는 얼굴과 울퉁불퉁한 얼굴라인을 매끄럽게 정리하여 1:1 맞춤 윤곽으로 설계합니다.</p></article>
+        <article class="reveal"><img src="bn-svc-line.webp" alt="목에서 어깨로 이어지는 라인" width="840" height="630" loading="lazy" decoding="async" /><h3><span class="en-l" lang="en">DRESS · LINE</span>라인정리</h3><p>전문 슬리밍 기기관리와 정교한 수기 테크닉을 결합해, 말린 어깨와 솟아오른 승모근, 두툼한 팔뚝과 등살을 매끄럽게 정돈하여 드레스와 일상복 어디에나 어울리는 상체 라인을 완성합니다.</p></article>
+        <article class="reveal"><img src="bn-svc-detox.webp" alt="가운이 걸린 관리실 창가와 은은한 조명" width="840" height="630" loading="lazy" decoding="async" /><h3><span class="en-l" lang="en">DETOX</span>순환 디톡스</h3><p>엄선된 프리미엄 순환 아로마 오일의 따뜻한 온열 테라피로, 막힌 순환을 열어 무거운 부기와 노폐물을 배출하고 한층 가벼운 컨디션과 매끄러운 라인을 완성합니다.</p></article>
+        <article class="reveal"><img src="bn-svc-face.webp" alt="턱선과 목선이 드러난 옆모습" width="840" height="630" loading="lazy" decoding="async" /><h3><span class="en-l" lang="en">FACE LINE</span>작은얼굴 윤곽</h3><p>근육학을 기반으로 정교한 수기 테크닉을 통해 부해 보이는 얼굴과 울퉁불퉁한 얼굴라인을 매끄럽게 정리하여 1:1 맞춤 윤곽으로 설계합니다.</p></article>
       </div>
       <div class="promise reveal">
         <p>본연에스테틱은 똑같은 관리를 찍어내지 않습니다.</p>
@@ -365,11 +372,14 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 
   <section class="sec cream when" id="when" aria-labelledby="when-h">
     <div class="wrap">
+      <div class="wtop">
       <div class="head reveal">
         <p class="no">02 · WHEN</p>
         <h2 class="h2" id="when-h"><span class="en">When to start</span>관리시기</h2>
         <p class="lead">최소 본식 3개월 전에 시작하시는 것을 <span class="nw">강력히 추천합니다.</span></p>
         <p>오랜 시간 누적된 체형과 라인을 단 한두 번 만에 되돌리는 것은 <span class="nw">불가능하니까요.</span></p>
+      </div>
+        <img class="reveal" src="bn-when.webp" alt="나란히 선 신랑과 부케를 든 신부의 드레스" width="880" height="1100" loading="lazy" decoding="async" />
       </div>
       <p class="steps-t reveal">남은 기간별 추천 프로그램 패키지</p>
       <ol class="steps reveal">
@@ -404,12 +414,13 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
       </div>
       <div class="ba reveal" role="region" aria-label="전후 비교 사진">
         <div class="ba-track" id="batrack" tabindex="0">
-          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 3"><div class="ph"><b>BEFORE</b>사진 준비 중</div><div class="ph"><b>AFTER</b>사진 준비 중</div></div>
-          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 3"><div class="ph"><b>BEFORE</b>사진 준비 중</div><div class="ph"><b>AFTER</b>사진 준비 중</div></div>
-          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 3"><div class="ph"><b>BEFORE</b>사진 준비 중</div><div class="ph"><b>AFTER</b>사진 준비 중</div></div>
+          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 4 드레스라인 10회"><div class="ph"><img src="bn-ba-line-b.webp" alt="관리 전 팔과 어깨 옆모습" width="660" height="880" loading="lazy" decoding="async" /><b>BEFORE</b></div><div class="ph"><img src="bn-ba-line-a.webp" alt="관리 후 팔과 어깨 옆모습" width="660" height="880" loading="lazy" decoding="async" /><b>AFTER</b></div><p class="cap">드레스라인 10회</p></div>
+          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 4 등 라인"><div class="ph"><img src="bn-ba-back-b.webp" alt="관리 전 등과 어깨 뒷모습" width="660" height="880" loading="lazy" decoding="async" /><b>BEFORE</b></div><div class="ph"><img src="bn-ba-back-a.webp" alt="관리 후 등과 어깨 뒷모습" width="660" height="880" loading="lazy" decoding="async" /><b>AFTER</b></div><p class="cap">등 라인</p></div>
+          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 4 어깨 · 팔 라인"><div class="ph"><img src="bn-ba-arm-b.webp" alt="관리 전 어깨와 팔 뒷모습" width="660" height="880" loading="lazy" decoding="async" /><b>BEFORE</b></div><div class="ph"><img src="bn-ba-arm-a.webp" alt="관리 후 어깨와 팔 뒷모습" width="660" height="880" loading="lazy" decoding="async" /><b>AFTER</b></div><p class="cap">어깨 · 팔 라인</p></div>
+          <div class="ba-slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 4 작은얼굴 윤곽"><div class="ph"><img src="bn-ba-face-b.webp" alt="관리 전 턱선" width="660" height="880" loading="lazy" decoding="async" /><b>BEFORE</b></div><div class="ph"><img src="bn-ba-face-a.webp" alt="관리 후 턱선" width="660" height="880" loading="lazy" decoding="async" /><b>AFTER</b></div><p class="cap">작은얼굴 윤곽</p></div>
         </div>
         <div class="ba-ctl">
-          <output id="banum" aria-live="polite">1 / 3</output>
+          <output id="banum" aria-live="polite">1 / 4</output>
           <button type="button" class="prev" aria-label="이전 사진" aria-controls="batrack" disabled><svg aria-hidden="true"><use href="#i-next"/></svg></button>
           <button type="button" class="nxt" aria-label="다음 사진" aria-controls="batrack"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
         </div>
@@ -467,8 +478,8 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
         <h2 class="h2" id="vi-h"><span class="en">Visit</span>오시는 길</h2>
       </div>
       <div class="room reveal">
-        <img src="bn-room3.webp" alt="블라인드 창가 선반 위 유리 꽃병에 꽂힌 노란 꽃" width="720" height="900" loading="lazy" decoding="async" />
-        <img src="bn-room2.webp" alt="창가에 흰 커튼이 드리운 관리실" width="880" height="1099" loading="lazy" decoding="async" />
+        <img src="bn-room-hall.webp" alt="아치 통로와 진열 선반이 있는 본연에스테틱 입구 공간" width="880" height="1100" loading="lazy" decoding="async" />
+        <img src="bn-room-mirror.webp" alt="물결 거울에 비친 관리 베드와 커튼 창가" width="880" height="1100" loading="lazy" decoding="async" />
       </div>
       <p class="rcap reveal">100% 예약제 프라이빗 룸에서 온전히 나에게 <span class="nw">집중하는 시간</span></p>
       <div class="grid">
