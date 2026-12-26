@@ -156,8 +156,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 /* 02 관리시기 */
 .when .head{ max-width:44em; margin-bottom:0; }
 .wtop{ display:grid; gap:28px; margin-bottom:clamp(36px,5vw,56px); }
-.wpics{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.wpics img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
+/* 원본 비율 그대로 — 넓은 화면은 높이를 맞춰 나란히, 휴대폰은 위아래로 */
+.wpics{ display:grid; gap:10px; }
+.wpics img{ width:100%; height:auto; border-radius:var(--r); }
 .steps-t{ margin-bottom:16px; font-size:1rem; font-weight:700; color:var(--toffee); }
 .steps{ display:grid; gap:14px; }
 .steps li{ position:relative; display:flex; flex-direction:column; padding:26px 24px 24px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
@@ -254,6 +255,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 
 @media (min-width:700px){
   .rv-track li{ flex-basis:calc((100% - 14px)/2); }
+  .wpics{ grid-template-columns:minmax(0,1179fr) minmax(0,953.5fr); }
 }
 @media (min-width:900px){
   .snav{ display:none; }
@@ -262,7 +264,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
   .hero .wrap{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:56px; align-items:center; }
   .hmedia{ margin:0 8px 0 auto; }
   .hero h1{ font-size:min(4.6rem,7vw); }
-  .wtop{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px; align-items:center; }
+  .wtop{ gap:44px; }
   .qs, .svc, .steps{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .rv-track li{ flex-basis:calc((100% - 40px)/3); }
   .rv-track{ gap:20px; }
@@ -385,7 +387,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
         <p class="lead">최소 본식 3개월 전에 시작하시는 것을 <span class="nw">강력히 추천합니다.</span></p>
         <p>오랜 시간 누적된 체형과 라인을 단 한두 번 만에 되돌리는 것은 <span class="nw">불가능하니까요.</span></p>
       </div>
-        <div class="wpics reveal"><img src="bn-when1.webp" alt="어깨와 쇄골, 팔 라인이 드러난 웨딩드레스 차림의 신부" width="640" height="800" loading="lazy" decoding="async" /><img src="bn-when2.webp" alt="베일 사이로 목과 어깨, 팔뚝 라인이 보이는 신부의 옆모습" width="640" height="800" loading="lazy" decoding="async" /></div>
+        <div class="wpics reveal"><img src="bn-when1.webp" alt="흰 부케를 들고 신랑과 나란히 선 웨딩드레스 차림의 신부" width="1179" height="825" loading="lazy" decoding="async" /><img src="bn-when2.webp" alt="긴 베일을 늘어뜨리고 부케를 든 신부의 옆모습" width="959" height="830" loading="lazy" decoding="async" /></div>
       </div>
       <p class="steps-t reveal">남은 기간별 추천 프로그램 패키지</p>
       <ol class="steps reveal">
